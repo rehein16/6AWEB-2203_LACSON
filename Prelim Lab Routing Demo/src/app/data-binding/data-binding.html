@@ -1,0 +1,49 @@
+<div class="content-wrapper">
+  <h1>Data Binding Lab: {{ studentName }}</h1>
+  <p class="intro-text">Explore different types of data binding in Angular.</p>
+
+  <section class="section-card">
+    <h2>1. Interpolation (One-way Output)</h2>
+    <div class="card-content">
+      <p>Student Name: <strong>{{ studentName }}</strong></p>
+      <p>Score: <strong>{{ score }}</strong></p>
+      <p class="status-indicator" [class.passing]="score >= 75" [class.failing]="score < 75">
+        Result: {{ score >= 75 ? 'Passing' : 'Failing' }}
+      </p>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>2. Property Binding (One-way Input)</h2>
+    <div class="card-content property-binding-content">
+      <img [src]="imageUrl" alt="Placeholder Image" class="bound-image" />
+      <div class="controls">
+        <p>Button Status: <strong>{{ isDisabled ? 'Disabled' : 'Enabled' }}</strong></p>
+        <button [disabled]="isDisabled" class="primary-btn">Submit Form</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>3. Class Binding</h2>
+    <div class="card-content">
+        <p>Current Status: <strong>{{ isPassing ? 'Active' : 'Inactive' }}</strong></p>
+        <div class="status-box" [class.passing]="isPassing" [class.failing]="!isPassing">
+            <p>Component Status</p>
+        </div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>4. Style Binding</h2>
+    <div class="card-content">
+      <p>The box color is set by `boxColor = "{{ boxColor }}"` and size by `boxSize = "{{ boxSize }}"`.</p>
+      <div
+        [style.background-color]="boxColor"
+        [style.width]="boxSize"
+        [style.height]="boxSize"
+        class="style-box"
+      ></div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,254 @@
+/* directives.css - Shared styles with home.css for consistency */
+:host {
+  /* Inherit variables from app's global styles or define them here for standalone consistency */
+  --primary-color: #dd0031;
+  --primary-dark: #c3002f;
+  --secondary-color: #1976d2;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-light: #f8f9fa;
+  --white: #ffffff;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 8px rgba(0,0,0,0.12);
+
+  display: block;
+  font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+  padding: 2rem 1rem;
+  background: var(--bg-light);
+}
+
+.content-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.intro-text {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 1.1rem;
+  margin-bottom: 3rem;
+}
+
+/* Section Card Styling - Consistent with data-binding.css */
+.section-card {
+  background: var(--white);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  border-left: 5px solid var(--primary-color); /* Uses Angular Red for a primary look */
+  transition: box-shadow 0.3s ease;
+}
+
+.section-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.section-card h2 {
+  color: var(--text-dark);
+  font-size: 1.5rem;
+  border-bottom: 1px dashed #eee;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-content {
+  padding: 1rem 0;
+}
+
+/* Button Styles - Consistent */
+.primary-btn, .secondary-btn {
+  display: inline-block;
+  padding: 0.6rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+  margin-right: 10px;
+}
+
+.primary-btn {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.primary-btn:hover {
+  background-color: var(--primary-dark);
+}
+
+.secondary-btn {
+  background-color: var(--secondary-color);
+  color: var(--white);
+}
+
+.secondary-btn:hover {
+  background-color: #1565c0; /* Darker secondary */
+}
+
+/* Conditional Output Styles */
+.conditional-output {
+    padding: 1rem;
+    background-color: var(--bg-light);
+    border-radius: 4px;
+    margin-top: 15px;
+}
+
+.conditional-output p {
+    margin: 0;
+}
+
+.status-active {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.status-inactive {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.controls-row {
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+/* Toggle Content */
+.toggled-content {
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-left: 5px solid var(--secondary-color);
+    border-radius: 4px;
+}
+
+.placeholder-icon {
+    display: inline-block;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* Input and Logic Block */
+.input-row {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.input-row input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    flex-grow: 1;
+    max-width: 300px;
+}
+
+.current-value {
+    color: var(--text-light);
+}
+
+
+/* List Styles */
+.city-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 15px 0;
+    columns: 2; /* Simple grid for list */
+    max-width: 500px;
+}
+
+.city-list li {
+    padding: 5px 0;
+    border-bottom: 1px dotted #eee;
+    color: var(--text-dark);
+}
+
+/* Table Styles - Professional and clean */
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 0.95rem;
+    box-shadow: var(--shadow-sm);
+    border-radius: 8px;
+    overflow: hidden; /* For rounded corners on the table */
+}
+
+.student-table th, .student-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.student-table thead th {
+    background-color: var(--primary-color);
+    color: var(--white);
+    font-weight: 600;
+}
+
+.student-table tbody tr:nth-child(even) {
+    background-color: #f8f8f8;
+}
+
+.student-table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.active-status {
+    color: #28a745; /* Green */
+    font-weight: 600;
+}
+
+.inactive-status {
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    .input-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .city-list {
+        columns: 1;
+    }
+    /* Mobile Table: Stacked view */
+    .student-table, .student-table thead, .student-table tbody, .student-table th, .student-table td, .student-table tr {
+        display: block;
+    }
+    .student-table thead {
+        display: none;
+    }
+    .student-table tr {
+        margin-bottom: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+    .student-table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+    }
+    .student-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 50%;
+        padding-left: 15px;
+        font-weight: bold;
+        text-align: left;
+    }
+}

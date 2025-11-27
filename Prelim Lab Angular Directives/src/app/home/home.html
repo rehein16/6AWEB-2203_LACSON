@@ -1,0 +1,66 @@
+<div class="landing-container">
+
+  <header class="main-header">
+    <div class="logo">NG Routing Lab</div>
+    <nav class="desktop-nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">Home</a>
+      <a routerLink="/about" routerLinkActive="active" class="nav-link">About</a>
+      <a href="https://angular.io/docs" target="_blank" class="nav-link external">Official Docs</a>
+    </nav>
+  </header>
+
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>Mastering Angular Routing</h1>
+      <p class="hero-subtext">
+        Welcome to the lab hub. This project demonstrates core Angular concepts,
+        navigation patterns, and component interaction. Dive into the modules below to explore the code.
+      </p>
+      <a routerLink="/modules" class="primary-btn">Get Started</a>
+    </div>
+    <div class="hero-image-container">
+       <img src="https://via.placeholder.com/500x350/dd0031/ffffff?text=Angular+Routing+Visual" alt="Angular Routing Illustration" class="hero-img">
+    </div>
+  </section>
+
+  <section class="modules-section" id="modules">
+    <h2>Lab Modules</h2>
+    <p class="section-intro">Select a module to see the code in action.</p>
+
+    <div class="grid-container">
+
+      <div class="module-card">
+        <div class="card-icon">
+          <span class="placeholder-icon">{{ '{' }}{{ '}' }}</span>
+        </div>
+        <h3>Data Binding</h3>
+        <p>Explore interpolation, property binding, event binding, and two-way data binding concepts.</p>
+        <a routerLink="/data-binding" class="card-btn">View Exercise &rarr;</a>
+      </div>
+
+      <div class="module-card">
+        <div class="card-icon">
+          <span class="placeholder-icon">{{ '*ng' }}</span>
+        </div>
+        <h3>Structural Directives</h3>
+        <p>Learn how to manipulate the DOM layout using *ngIf, *ngFor, and custom directive creation.</p>
+        <a routerLink="/directives" class="card-btn">View Exercise &rarr;</a>
+      </div>
+
+      <div class="module-card">
+        <div class="card-icon">
+          <span class="placeholder-icon">{{ '/' }}</span>
+        </div>
+        <h3>Advanced Routing</h3>
+        <p>Future modules covering route parameters, guards, child routes, and lazy loading modules.</p>
+        <a routerLink="/advanced-routing" class="card-btn disabled">Coming Soon</a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="main-footer">
+    <p>Angular Routing Laboratory Project | Created for educational purposes.</p>
+  </footer>
+
+</div>

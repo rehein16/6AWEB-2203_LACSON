@@ -1,0 +1,105 @@
+<div class="content-wrapper">
+  <h1>Structural Directives Lab</h1>
+  <p class="intro-text">
+    Learn how to manipulate the DOM structure using Angular's built-in structural directives like *ngIf and *ngFor.
+  </p>
+
+  <section class="section-card">
+    <h2>1. Conditional Visibility (*ngIf / else)</h2>
+    <div class="card-content">
+      <div class="conditional-output">
+        <ng-container *ngIf="isStaticNoteVisible; else staticNoteHidden">
+          <p class="status-active">✅ Static note is visible (Value: True)</p>
+        </ng-container>
+        <ng-template #staticNoteHidden>
+          <p class="status-inactive">❌ Static note is hidden (Value: False)</p>
+        </ng-template>
+      </div>
+
+      <div class="controls-row">
+        <button class="primary-btn" (click)="showNote()">Show Note</button>
+        <button class="secondary-btn" (click)="hideNote()">Hide Note</button>
+      </div>
+
+      <div class="conditional-output status-box">
+        <p *ngIf="isNoteVisible">This is a dynamically controlled note!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>2. Toggle Element Visibility</h2>
+    <div class="card-content">
+      <button class="primary-btn" (click)="toggleNote()">
+        {{ isParagraphVisible ? 'Hide' : 'Show' }} Paragraph
+      </button>
+
+      <p *ngIf="isParagraphVisible" class="toggled-content">
+        <span class="placeholder-icon">...</span> This paragraph is currently visible.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>3. Conditional Block Logic (Month Name)</h2>
+    <div class="card-content">
+      <div class="input-row">
+        <input type="text" [(ngModel)]="monthNameDynamic" placeholder="Enter month code (e.g., Mar)">
+        <p class="current-value">Current Input: <strong>{{ monthNameDynamic }}</strong></p>
+      </div>
+
+      <div class="conditional-output status-box">
+        <ng-container *ngIf="monthNameDynamic === 'Jan'">
+          <p>January is the first month.</p>
+        </ng-container>
+        <ng-container *ngIf="monthNameDynamic === 'Feb'">
+          <p>February is the shortest month.</p>
+        </ng-container>
+        <ng-container *ngIf="monthNameDynamic === 'Mar'">
+          <p>March comes in like a lion.</p>
+        </ng-container>
+        <ng-container *ngIf="monthNameDynamic !== 'Jan' && monthNameDynamic !== 'Feb' && monthNameDynamic !== 'Mar'">
+          <p class="status-inactive">Wrong input or month not recognized!</p>
+        </ng-container>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>4. List Rendering (*ngFor)</h2>
+    <div class="card-content">
+      <p>List of Cities:</p>
+      <ul class="city-list">
+        <li *ngFor="let item of citylist; let i = index">
+            {{ i + 1 }}. {{ item }}
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>5. Data Table with Conditional Status</h2>
+    <div class="card-content">
+      <table class="student-table">
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Student Name</th>
+            <th>Course</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of studentList; let i = index">
+            <td data-label="No.">{{ i + 1 }}</td>
+            <td data-label="Student Name">{{ item.stud_name }}</td>
+            <td data-label="Course">{{ item.course }}</td>
+            <td data-label="Status" [class.active-status]="item.isActive" [class.inactive-status]="!item.isActive">
+              {{ item.isActive ? 'Active' : 'Inactive' }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
