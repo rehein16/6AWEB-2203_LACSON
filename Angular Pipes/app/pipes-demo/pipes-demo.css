@@ -1,0 +1,116 @@
+:host {
+  --rolex-green: #006039;
+  --rolex-gold: #c1a160;
+  --rolex-dark: #0a0a0a;
+}
+
+.rolex-wrapper {
+  background-color: var(--rolex-dark);
+  min-height: 100vh;
+  color: #ffffff;
+  font-family: 'Times New Roman', serif;
+  padding: 5rem 2rem;
+}
+
+/* Header Design */
+.crown-header {
+  text-align: center;
+  margin-bottom: 6rem;
+}
+
+.crown-icon { font-size: 3rem; color: var(--rolex-gold); margin-bottom: 1.5rem; }
+
+.brand-name {
+  font-size: 2.5rem;
+  letter-spacing: 18px; /* Ultimate luxury spacing */
+  font-weight: 300;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.gold { color: var(--rolex-gold); }
+
+.operator-badge {
+  font-size: 0.7rem;
+  letter-spacing: 5px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 20px;
+  border-top: 1px solid rgba(193, 161, 96, 0.3);
+  display: inline-block;
+  padding-top: 15px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--rolex-green);
+  border-radius: 50%;
+  margin-right: 10px;
+  box-shadow: 0 0 8px var(--rolex-green);
+}
+
+/* Superior Bento Grid */
+.luxury-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.grid-item {
+  border: 1px solid rgba(193, 161, 96, 0.1);
+  padding: 3rem;
+  background: linear-gradient(135deg, rgba(255,255,255,0.02), transparent);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.grid-item:hover {
+  border-color: var(--rolex-gold);
+  background: rgba(0, 96, 57, 0.05);
+  transform: translateY(-5px);
+}
+
+.hero { grid-column: span 3; border-left: 6px solid var(--rolex-green); }
+.clock-face { font-size: 6rem; font-weight: 100; margin: 0; letter-spacing: -5px; }
+
+.section-label {
+  color: var(--rolex-gold);
+  font-size: 0.7rem;
+  letter-spacing: 6px;
+  font-weight: 800;
+  margin-bottom: 3rem;
+}
+
+.gold-text, .percent-display { color: var(--rolex-gold); font-size: 3rem; font-weight: 300; }
+
+.main-price { display: block; font-size: 2.8rem; font-weight: 600; }
+.alt-price { color: var(--rolex-green); font-size: 1.1rem; letter-spacing: 2px; }
+
+.manifesto-box {
+  background: #000;
+  color: var(--rolex-gold);
+  padding: 20px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  border: 1px solid var(--rolex-green);
+}
+
+.superior-desc {
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  opacity: 0.4;
+  margin-top: 20px;
+  text-transform: uppercase;
+}
+
+.heritage-footer {
+  margin-top: 10rem;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 4rem;
+  opacity: 0.5;
+  letter-spacing: 5px;
+  font-size: 0.75rem;
+}

@@ -1,0 +1,71 @@
+<div class="rolex-wrapper">
+  <header class="crown-header">
+    <div class="crown-icon">👑</div>
+    <div class="brand-name">PIPE <span class="gold">ROOM</span></div>
+    <div class="operator-badge">
+      <span class="status-dot"></span>
+      GENÈVE | RHEINEL FRED LACSON
+    </div>
+  </header>
+
+  <main class="luxury-grid">
+    <div class="grid-item hero">
+      <p class="section-label">CHRONOMETRIC PERFORMANCE</p>
+      <h1 class="clock-face">{{time$ | async | date: 'HH:mm:ss'}}</h1>
+      <p class="date-heritage">{{ presentDate | date: 'fullDate' | uppercase }}</p>
+    </div>
+
+    <div class="grid-item valuation">
+      <p class="section-label">MARKET VALUATION</p>
+      <div class="price-stack">
+        <span class="main-price">{{ price | currency:'USD':'symbol':'1.0-0' }}</span>
+        <span class="alt-price">RESERVE: {{ price | currency:'INR' }}</span>
+      </div>
+      <p class="superior-desc">Certified Pre-Owned Estimates</p>
+    </div>
+
+    <div class="grid-item engineering">
+      <p class="section-label">MECHANICAL TOLERANCE</p>
+      <div class="stats-row">
+        <div class="stat">
+          <span class="gold-text">{{decimalNum1 | number:'1.1-1'}}</span>
+          <small>CALIBRATION</small>
+        </div>
+        <div class="stat">
+          <span class="gold-text">{{decimalNum1 | number:'2.1-4'}}</span>
+          <small>STABILITY</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-item yield">
+      <p class="section-label">ANNUAL APPRECIATION</p>
+      <div class="percent-display">{{ growthRate | percent:'1.1-1' }}</div>
+      <p class="superior-desc">SUPERLATIVE GROWTH INDEX</p>
+    </div>
+
+    <div class="grid-item technical">
+      <p class="section-label">TECHNICAL MANIFESTO</p>
+      <pre class="manifesto-box">{{ rawMetadata | json }}</pre>
+      <p class="superior-desc">OFFICIAL CERTIFICATION</p>
+    </div>
+
+    <div class="grid-item identity">
+      <p class="section-label">OFFICIAL DESIGNATION</p>
+      <h2 class="title-text">{{ rawProjectName | titlecase }}</h2>
+    </div>
+
+    <div class="grid-item archive">
+      <p class="section-label">THE ARCHIVE</p>
+      <div class="archive-row"><strong>CORE:</strong> {{Fruits | slice:1:4}}</div>
+      <div class="archive-row"><strong>LEGACY:</strong> {{Fruits | slice:-2}}</div>
+    </div>
+  </main>
+
+  <footer class="heritage-footer">
+    <p>EVERY ACHIEVEMENT HAS A BEGINNING</p>
+    <div class="seal-stamps">
+       EST. {{presentDate | date:'yyyy'}} | SEAL NO. {{presentDate | date:'shortDate'}}
+    </div>
+  </footer>
+</div>
